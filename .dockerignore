@@ -1,0 +1,15 @@
+.git
+node_modules
+dist
+**/.venv
+**/venv
+**/__pycache__
+**/.pytest_cache
+**/.env
+**/.env.*
+coverage
+playwright-report
+test-results
+docs/evidence
+pathfinder-ua-real-curriculum-update
+*.pdf

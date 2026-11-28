@@ -1,5 +1,13 @@
 # Changelog
 
+## Milestone 3 — in progress
+
+- Added frontend/backend Docker images, Compose startup, reverse proxy, and health checks.
+- Added a Render Blueprint for a Docker API and static frontend with automatic Git deployments.
+- Replaced the deprecated API startup hook with a lifespan handler; added startup failure regression tests.
+- Added deployment instructions, AI-assistance disclosure, and a draft contribution statement.
+- Public hosting and final release tags remain pending; CI, merge protection, and metrics are teammate work.
+
 ## Milestone 2 — unreleased
 
 ### Added

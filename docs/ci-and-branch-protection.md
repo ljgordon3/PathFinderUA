@@ -12,6 +12,7 @@ A new push to a pull request cancels that pull request's older run.
 | `Backend tests` | `pytest backend/tests` with branch coverage, then `scripts/coverage_gate.py backend` | a test fails, line coverage < 80%, or branch coverage < 75% |
 | `Frontend tests and build` | `npm run test:coverage` (Vitest thresholds), `scripts/coverage_gate.py frontend`, `npm run build` | a test fails, coverage < 80% lines / 75% branches, or the production build fails |
 | `End-to-end tests` | Playwright (Chromium) against a freshly started API and dev server, via `npm run test:e2e` | any browser scenario fails |
+| `Docker build and smoke test` | `docker compose up --build --wait`, [`scripts/docker_smoke.sh`](../scripts/docker_smoke.sh) health/proxy/catalog checks, then the same Playwright scenarios against the containers on port 8080 (`PATHFINDER_BASE_URL`) | an image fails to build, a container is unhealthy, a smoke check fails, or a browser scenario fails |
 
 The coverage targets are the ones in [docs/qa-plan.md](qa-plan.md). Each job writes its
 coverage table to the run summary and uploads coverage (90 days) or Playwright reports
@@ -33,8 +34,8 @@ In GitHub: **Settings → Branches → Add branch ruleset / protection rule** fo
    their own pull request, so the teammate's review is what unlocks the merge). Dismiss
    stale approvals when new commits are pushed.
 2. Require status checks to pass before merging, and **Require branches to be up to date**.
-   Add these four checks: `Lint`, `Backend tests`, `Frontend tests and build`,
-   `End-to-end tests`.
+   Add these five checks: `Lint`, `Backend tests`, `Frontend tests and build`,
+   `End-to-end tests`, `Docker build and smoke test`.
 3. Do not allow bypassing the rules (include administrators), and block force pushes and
    branch deletion.
 
@@ -45,7 +46,7 @@ gh api -X PUT repos/ljgordon3/PathFinderUA/branches/main/protection --input - <<
 {
   "required_status_checks": {
     "strict": true,
-    "contexts": ["Lint", "Backend tests", "Frontend tests and build", "End-to-end tests"]
+    "contexts": ["Lint", "Backend tests", "Frontend tests and build", "End-to-end tests", "Docker build and smoke test"]
   },
   "enforce_admins": true,
   "required_pull_request_reviews": {

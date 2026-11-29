@@ -19,15 +19,17 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## 2. Configure environment variables
+## 2. Configure environment variables (optional)
 
-```bash
-cp .env.example .env
-```
+No configuration is needed to run locally: every variable has a working default
+in `app/config.py`, and no secrets, API keys, or passwords are required.
 
-No values need to change to run locally — `.env.example` documents every
-variable the app reads (CORS origins, data directory, recommendation
-count). No secrets, API keys, or passwords are required for the MVP.
+The server reads settings from the process environment only. It does **not**
+load a `.env` file, so copying `.env.example` has no effect by itself. To
+override a default, export the variable in the same shell before starting the
+server (for example `export ALLOWED_ORIGINS=http://localhost:8080` or, in
+PowerShell, `$env:ALLOWED_ORIGINS="http://localhost:8080"`). `.env.example`
+lists every variable the app reads, with its default.
 
 ## 3. "Seed" data
 

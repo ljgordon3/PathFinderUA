@@ -141,3 +141,41 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 14
+
+  docker:
+    name: Docker build and smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build images, start Compose, run smoke checks
+        env:
+          KEEP_UP: "1"   # leave the stack running for the browser scenarios below
+        run: bash scripts/docker_smoke.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install Playwright and its browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run browser scenarios against the production containers
+        env:
+          PATHFINDER_BASE_URL: http://127.0.0.1:8080
+        run: npm run test:e2e
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs --tail 200
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+      - name: Stop containers
+        if: always()
+        run: docker compose down -v --remove-orphans

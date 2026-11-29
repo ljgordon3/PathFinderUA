@@ -1,0 +1,2 @@
+label,date,commit,backend_lines_pct,backend_branches_pct,frontend_lines_pct,frontend_branches_pct,source
+Milestone 2,2026-11-01,6485bfc,94.81,87.27,98.36,92.45,docs/evidence/backend-coverage.json + frontend-coverage.json recorded by scripts/verify.py

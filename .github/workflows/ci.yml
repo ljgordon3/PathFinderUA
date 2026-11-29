@@ -179,3 +179,22 @@ jobs:
       - name: Stop containers
         if: always()
         run: docker compose down -v --remove-orphans
+
+  metrics:
+    name: Metrics summary
+    # Not a required check: records quality and delivery metrics for each merge to main.
+    if: github.event_name == 'push'
+    needs: [lint, backend-tests, frontend-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # delivery frequency needs the full git history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Generate metrics report
+        run: |
+          python -m pip install "ruff==${RUFF_VERSION}"
+          python scripts/metrics_report.py --ref HEAD | tee -a "$GITHUB_STEP_SUMMARY"

@@ -6,7 +6,11 @@
 - Added a Render Blueprint for a Docker API and static frontend with automatic Git deployments.
 - Replaced the deprecated API startup hook with a lifespan handler; added startup failure regression tests.
 - Added deployment instructions, AI-assistance disclosure, and a draft contribution statement.
-- Public hosting and final release tags remain pending; CI, merge protection, and metrics are teammate work.
+- Added GitHub Actions CI (Lint, Backend tests, Frontend tests and build, End-to-end tests, Docker build and smoke test) with coverage gates, plus a per-merge metrics summary; documented the required-check and branch-protection settings.
+- Added `scripts/docker_smoke.sh`, `scripts/fresh_clone_check.sh`, and `PATHFINDER_BASE_URL` so the same browser scenarios run against containers or a public site.
+- Fixed documentation that told users to copy a `.env` file the backend never loads; removed the stale Milestone 1 `pathfinder-ua-real-curriculum-update/` copy.
+- Added the metrics report, risk register, maintenance and support plan, Dependabot configuration, and a Milestone 3 final verification guide.
+- Public hosting, enabling branch protection, and final release tags remain pending.
 
 ## Milestone 2 — unreleased
 

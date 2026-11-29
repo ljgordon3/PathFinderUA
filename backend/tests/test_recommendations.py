@@ -93,7 +93,10 @@ def test_credit_target_changes_fit_score(store):
     request = RecommendationRequest(career_id="CAR-SWE", target_credit_hours=3)
     small = recommend(request, store, 10, 3)
     large = recommend(request.model_copy(update={"target_credit_hours": 12}), store, 10, 3)
-    score = lambda response: next(item.score for item in response.recommendations if item.course.id == "CS100")
+
+    def score(response):
+        return next(item.score for item in response.recommendations if item.course.id == "CS100")
+
     assert score(large) > score(small)
 
 

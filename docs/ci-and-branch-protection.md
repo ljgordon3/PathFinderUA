@@ -1,0 +1,77 @@
+# Continuous integration and required checks
+
+Workflow: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). It runs on every
+pull request into `main`, on every push to `main`, and on demand (`workflow_dispatch`).
+A new push to a pull request cancels that pull request's older run.
+
+## What each check does
+
+| Required check name | Runs | Fails when |
+| --- | --- | --- |
+| `Lint` | `ruff check .` (config: [`ruff.toml`](../ruff.toml); rules E4, E7, E9, F) and `npm run lint` (`tsc --noEmit`, strict mode with unused-variable errors) | syntax errors, undefined names, unused imports/variables, or any TypeScript error |
+| `Backend tests` | `pytest backend/tests` with branch coverage, then `scripts/coverage_gate.py backend` | a test fails, line coverage < 80%, or branch coverage < 75% |
+| `Frontend tests and build` | `npm run test:coverage` (Vitest thresholds), `scripts/coverage_gate.py frontend`, `npm run build` | a test fails, coverage < 80% lines / 75% branches, or the production build fails |
+| `End-to-end tests` | Playwright (Chromium) against a freshly started API and dev server, via `npm run test:e2e` | any browser scenario fails |
+
+The coverage targets are the ones in [docs/qa-plan.md](qa-plan.md). Each job writes its
+coverage table to the run summary and uploads coverage (90 days) or Playwright reports
+(14 days) as artifacts. The same commands run locally through `python scripts/verify.py`.
+
+Not covered: ESLint-style rules and code formatting are not enforced. The frontend
+lint check is the TypeScript compiler in strict mode. Third-party actions are pinned to
+major versions (`@v4`/`@v5`), not commit SHAs.
+
+## Make failing checks block merges (repository owner, one time)
+
+Branch protection is a repository setting; it cannot be changed from a pull request.
+GitHub only lists a check as selectable after it has run at least once, so merge or open
+the CI pull request first.
+
+In GitHub: **Settings → Branches → Add branch ruleset / protection rule** for `main`:
+
+1. Require a pull request before merging, with **1 approval** (the author cannot approve
+   their own pull request, so the teammate's review is what unlocks the merge). Dismiss
+   stale approvals when new commits are pushed.
+2. Require status checks to pass before merging, and **Require branches to be up to date**.
+   Add these four checks: `Lint`, `Backend tests`, `Frontend tests and build`,
+   `End-to-end tests`.
+3. Do not allow bypassing the rules (include administrators), and block force pushes and
+   branch deletion.
+
+Equivalent GitHub CLI command (run by a repository admin):
+
+```sh
+gh api -X PUT repos/ljgordon3/PathFinderUA/branches/main/protection --input - <<'JSON'
+{
+  "required_status_checks": {
+    "strict": true,
+    "contexts": ["Lint", "Backend tests", "Frontend tests and build", "End-to-end tests"]
+  },
+  "enforce_admins": true,
+  "required_pull_request_reviews": {
+    "required_approving_review_count": 1,
+    "dismiss_stale_reviews": true
+  },
+  "restrictions": null,
+  "allow_force_pushes": false,
+  "allow_deletions": false
+}
+JSON
+```
+
+## Prove that failures block merges
+
+Do this once after enabling protection and keep the screenshot as evidence:
+
+1. Create a branch that breaks one check (for example add `import os` unused to a backend
+   file, or change an expected value in a test) and open a pull request.
+2. Confirm the failing check is red and the **Merge** button is disabled with
+   "Required statuses must pass before merging".
+3. Close the pull request without merging and delete the branch.
+
+## Deploy only after checks pass
+
+After the CI pull request and Jylen's deployment pull request are both merged, change both
+`autoDeployTrigger` values in `render.yaml` from `commit` to `checksPass` (as described in
+[deployment.md](deployment.md)) and sync the Render Blueprint. A commit to `main` then
+deploys only when its CI run succeeds.

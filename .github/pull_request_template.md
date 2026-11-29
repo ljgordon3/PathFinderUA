@@ -4,6 +4,7 @@
 
 ## Validation
 
+- [ ] Required CI checks (Lint, Backend tests, Frontend tests and build, End-to-end tests) are green on the latest commit.
 - [ ] Relevant automated tests passed; include commands and counts.
 - [ ] Production build passed.
 - [ ] Relevant manual QA performed; record expected and actual results.

@@ -4,6 +4,8 @@ PathFinder UA backend service.
 Run with: uvicorn app.main:app --reload
 Interactive API docs: http://127.0.0.1:8000/docs
 """
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -11,7 +13,15 @@ from app.config import ALLOWED_ORIGINS
 from app.data_loader import load_data_store
 from app.routers import careers, courses, eligibility, recommendations, schedule, roadmap
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Reject invalid reference data before the server accepts requests."""
+    load_data_store()
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="PathFinder UA API",
     description=(
         "Academic decision-support API for University of Alabama Computer "
@@ -28,12 +38,6 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
-
-
-@app.on_event("startup")
-def validate_data_on_startup() -> None:
-    """FR-01 / NFR-04: fail fast if the curated JSON dataset is invalid."""
-    load_data_store()
 
 
 @app.get("/health", tags=["health"])

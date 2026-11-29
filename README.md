@@ -4,6 +4,21 @@ A React + TypeScript interface that helps UA CS students identify courses worth 
 
 ## Run locally
 
+### Docker setup (Milestone 3)
+
+With Docker Desktop running Linux containers, run `docker compose up --build -d --wait`
+from the repository root. Open **http://localhost:8080**. Check the API through
+**http://localhost:8080/api/health**. Stop with `docker compose down`.
+Both services are containerized; no host Node/Python installation, database,
+demo accounts, or API keys are required for this setup.
+
+See [deployment instructions](docs/deployment.md) for configuration, public hosting,
+automatic deployments, verification, and rollback. Public deployment is pending;
+do not treat a proposed hostname as a verified live URL. The final release tags
+will be created after team verification.
+
+### Development setup
+
 Install Node.js 22.12+ and Python 3.11+. Start the API first:
 
 ```powershell

@@ -32,8 +32,9 @@ Targets: 80% lines and 75% branches per scope.
 | Point | Date | Commit | Backend lines | Backend branches | Frontend lines | Frontend branches |
 | --- | --- | --- | --- | --- | --- | --- |
 | Milestone 2 | 2026-11-01 | `6485bfc` | 94.81% | 87.27% | 98.36% | 92.45% |
+| Milestone 3 (CI) | 2026-11-29 | `5f53f6a` | 95.09% (+0.28) | 87.27% (+0.00) | 98.36% (+0.00) | 92.45% (+0.00) |
 
-1 point(s) recorded. Add one with `python scripts/metrics_report.py record LABEL BACKEND_JSON FRONTEND_JSON`.
+2 point(s) recorded. Add one with `python scripts/metrics_report.py record LABEL BACKEND_JSON FRONTEND_JSON`.
 
 ### Code-quality indicator
 
@@ -41,7 +42,7 @@ Targets: 80% lines and 75% branches per scope.
 | --- | --- | --- | --- |
 | Lint findings (ruff, CI ruleset) | 0 | 0 | pass |
 | Python functions with McCabe complexity > 10 | 2 (`backend/app/data_loader.py:_validate_referential_integrity`, `backend/app/recommendations.py:build_roadmap`) | <= 2 (no growth) | pass |
-| Coverage at latest recorded point (Milestone 2) | backend 94.81%/87.27%, frontend 98.36%/92.45% | >= 80% / 75% | pass |
+| Coverage at latest recorded point (Milestone 3 (CI)) | backend 95.09%/87.27%, frontend 98.36%/92.45% | >= 80% / 75% | pass |
 | TypeScript strict compile, tests, build | measured by CI (`Lint`, `Frontend tests and build`) | green | see CI |
 
 Quality gate (measured rows above): **PASS**.
@@ -53,16 +54,9 @@ Quality gate (measured rows above): **PASS**.
 - Release tags: milestone-0 2026-09-02, milestone-1 2026-10-30, milestone-2 2026-11-02.
 - Recorded deployments: **0**. No public deployment has been recorded in `docs/metrics/deployments.csv`; until one is, delivery frequency is measured by merges to `main`.
 
-
 ## Reading the results
 
-- Only one coverage point exists in the repository (Milestone 2, from `scripts/verify.py`).
-  Earlier milestones did not record coverage, so no earlier trend is claimed. Record the
-  Milestone 3 point after the final CI run and `scripts/verify.py` on the submitted commit:
-  `python scripts/metrics_report.py record "Milestone 3" docs/evidence/backend-coverage.json docs/evidence/frontend-coverage.json`.
-- The quality gate passes on measured rows, with two known complexity hot spots
-  (`build_roadmap`, `_validate_referential_integrity`) tracked as risk R14.
-- No deployment has been recorded, so no deployment frequency is reported. Merge cadence
-  is irregular (three pull requests in about five weeks) and is not a deployment rate.
-- Test and build results come from CI and are not repeated here. Lint, type-check, test,
-  coverage, and build outcomes for each pull request are in the GitHub Actions run.
+- Two coverage points exist: Milestone 2 (from `scripts/verify.py`) and Milestone 3, read from the CI job summaries of GitHub Actions run 46330506342 on pull request #8 (commit `5f53f6a`). Earlier milestones did not record coverage, so no earlier trend is claimed. Backend line coverage rose 0.28 points (the new startup tests); the other three figures are unchanged. After the final merge, replace or add a point from `python scripts/verify.py` on the submitted commit using `python scripts/metrics_report.py record`.
+- The quality gate passes on all measured rows, with two known complexity hot spots (`build_roadmap`, `_validate_referential_integrity`) tracked as risk R14.
+- No deployment has been recorded in `docs/metrics/deployments.csv`, so no deployment frequency is reported. Merge cadence is irregular (three pull requests in about five weeks before Milestone 3) and is not a deployment rate.
+- Test, lint, and build outcomes for each pull request are in the GitHub Actions run, which passed all five jobs on pull requests #6, #7, and #8.

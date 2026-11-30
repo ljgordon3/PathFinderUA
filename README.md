@@ -13,9 +13,10 @@ Both services are containerized; no host Node/Python installation, database,
 demo accounts, or API keys are required for this setup.
 
 See [deployment instructions](docs/deployment.md) for configuration, public hosting,
-automatic deployments, verification, and rollback. Public deployment is pending;
-do not treat a proposed hostname as a verified live URL. The final release tags
-will be created after team verification.
+automatic deployments, verification, and rollback. Live site: <https://pathfinderua.onrender.com>
+(API: <https://pathfinderua-api.onrender.com/health>; the free API tier may need about a
+minute to wake). Deployed commit and verification record: [VERIFICATION.md](VERIFICATION.md).
+The final release tags will be created after team verification.
 
 ### Development setup
 

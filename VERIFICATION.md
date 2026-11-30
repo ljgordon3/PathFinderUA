@@ -6,12 +6,17 @@ Use the commit or tag under review. Teammate approval and independent-machine ve
 
 | Item | Value |
 | --- | --- |
-| Frontend URL | **Pending**: record after the first successful deployment |
-| API URL | **Pending** (health check: `<API URL>/health`) |
-| Deployed commit | **Pending** |
-| Verified by / date | **Pending** |
+| Frontend URL | https://pathfinderua.onrender.com |
+| API URL | https://pathfinderua-api.onrender.com (health check: <https://pathfinderua-api.onrender.com/health>) |
+| Deployed commit | `dd1eae050de036c95da6666853609860f864f81f` (merge of pull request #7 on `main`) |
+| Deployed at (UTC) | Frontend 2026-11-30 17:42:06; API 2026-11-30 17:42:48 (from the Render deployment history) |
+| Verified by / date | Logan Gordon, 2026-11-30 (see below); evidence in [public-deployment-check.md](docs/evidence/public-deployment-check.md) |
 
-Do not treat any URL as live until it is filled in here and in the README. See [deployment](docs/deployment.md) for hosting steps. The free API tier may need up to a minute to wake: open `<API URL>/health` first and wait for `{"status":"ok"}`.
+Browser check of the public site, 2026-11-30 (Claude-assisted browser session, run for Logan Gordon): the frontend loaded; the API returned `{"status":"ok"}` at `/health` and 57 courses at `/courses`; choosing Robotics and marking CS 338, CS 301, and ECE 383 completed produced all three recommendation tiers with CS 460 Strongly recommended; the page made successful requests to `/courses`, `/careers`, `/eligibility`, and `/roadmap` on the API origin, and the browser showed no CORS errors. The six Playwright browser scenarios also passed against the public frontend (`PATHFINDER_BASE_URL=https://pathfinderua.onrender.com npm run test:e2e`, 6 passed in 20.5 s, run from a Windows/Cygwin clone of `main` at the deployed commit). These cover setup, compare, save, persistence, export, and profile deletion on the live site.
+
+Local Docker check, 2026-11-30 (`docker compose up`, `http://localhost:8080`): the section E walkthrough (steps 1 to 6, including the required-course check) passed.
+
+Keep the README's live-site link in sync with this table. See [deployment](docs/deployment.md) for hosting steps. The free API tier may need up to a minute to wake: open `<API URL>/health` first and wait for `{"status":"ok"}`.
 
 ## A. Verify the public site
 

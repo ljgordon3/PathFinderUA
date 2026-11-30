@@ -10,7 +10,8 @@
 - Added `scripts/docker_smoke.sh`, `scripts/fresh_clone_check.sh`, and `PATHFINDER_BASE_URL` so the same browser scenarios run against containers or a public site.
 - Fixed documentation that told users to copy a `.env` file the backend never loads; removed the stale Milestone 1 `pathfinder-ua-real-curriculum-update/` copy.
 - Added the metrics report, risk register, maintenance and support plan, Dependabot configuration, and a Milestone 3 final verification guide.
-- Public hosting, enabling branch protection, and final release tags remain pending.
+- Deployed the frontend and API on Render (commit `dd1eae0`, 2026-11-30) and recorded the public URLs, deploy times, and browser verification.
+- Enabling branch protection and final release tags remain pending.
 
 ## Milestone 2 — unreleased
 

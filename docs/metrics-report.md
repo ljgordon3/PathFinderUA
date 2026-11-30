@@ -52,11 +52,11 @@ Quality gate (measured rows above): **PASS**.
 - Pull requests merged to `origin/main`: **3** between 2026-09-29 and 2026-11-02 (about 0.64 per week over 4.7 weeks).
 - Merges per ISO week: 2026-W40: 1, 2026-W44: 1, 2026-W45: 1.
 - Release tags: milestone-0 2026-09-02, milestone-1 2026-10-30, milestone-2 2026-11-02.
-- Recorded deployments: **0**. No public deployment has been recorded in `docs/metrics/deployments.csv`; until one is, delivery frequency is measured by merges to `main`.
+- Recorded deployments: **2** records (one frontend and one API deployment of the same commit, both on 2026-11-30 UTC). One deployment event is too few to report a weekly rate; merges to `main` remain the delivery measure.
 
 ## Reading the results
 
 - Two coverage points exist: Milestone 2 (from `scripts/verify.py`) and Milestone 3, read from the CI job summaries of GitHub Actions run 46330506342 on pull request #8 (commit `5f53f6a`). Earlier milestones did not record coverage, so no earlier trend is claimed. Backend line coverage rose 0.28 points (the new startup tests); the other three figures are unchanged. After the final merge, replace or add a point from `python scripts/verify.py` on the submitted commit using `python scripts/metrics_report.py record`.
 - The quality gate passes on all measured rows, with two known complexity hot spots (`build_roadmap`, `_validate_referential_integrity`) tracked as risk R14.
-- No deployment has been recorded in `docs/metrics/deployments.csv`, so no deployment frequency is reported. Merge cadence is irregular (three pull requests in about five weeks before Milestone 3) and is not a deployment rate.
+- Only the first public deployment (2026-11-30) is recorded in `docs/metrics/deployments.csv`, so no deployment frequency is reported. Merge cadence is irregular (three pull requests in about five weeks before Milestone 3) and is not a deployment rate.
 - Test, lint, and build outcomes for each pull request are in the GitHub Actions run, which passed all five jobs on pull requests #6, #7, and #8.

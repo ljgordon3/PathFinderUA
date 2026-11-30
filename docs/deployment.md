@@ -2,9 +2,16 @@
 
 ## Current status
 
-Hosting configuration is prepared in `render.yaml`. Public URLs and hosted
-deployment verification are pending. Do not claim a live deployment until the
-checks below pass. The final `milestone-3` and `v1.0` tags remain team release work.
+Deployed on Render from `render.yaml`:
+
+| Service | URL | Deployed (UTC) |
+| --- | --- | --- |
+| Frontend (static) | https://pathfinderua.onrender.com | 2026-11-30 17:42:06 |
+| API (Docker) | https://pathfinderua-api.onrender.com | 2026-11-30 17:42:48 |
+
+Both run commit `dd1eae050de036c95da6666853609860f864f81f`. Verification results are in
+[VERIFICATION.md](../VERIFICATION.md) and [public-deployment-check.md](evidence/public-deployment-check.md).
+The final `milestone-3` and `v1.0` tags remain team release work.
 
 ## Local production setup
 

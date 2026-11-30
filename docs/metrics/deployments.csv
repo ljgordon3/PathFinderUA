@@ -1,1 +1,3 @@
 deployed_at_utc,environment,commit,url,result,notes
+2026-11-30T17:42:06Z,production,dd1eae050de036c95da6666853609860f864f81f,https://pathfinderua.onrender.com,success,Frontend (static site); merge of PR #7
+2026-11-30T17:42:48Z,production,dd1eae050de036c95da6666853609860f864f81f,https://pathfinderua-api.onrender.com,success,API (Docker web service); merge of PR #7

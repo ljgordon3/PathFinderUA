@@ -70,9 +70,16 @@ Do this once after enabling protection and keep the screenshot as evidence:
    "Required statuses must pass before merging".
 3. Close the pull request without merging and delete the branch.
 
+## Enforcement status (verified 2026-11-30)
+
+The repository ruleset "Branch Protection Protocol" is **active** on `main`:
+
+- A pull request is required, with 1 approval; stale approvals are dismissed when new commits are pushed.
+- The five checks above are required, and branches must be up to date before merging.
+- Branch deletion and force pushes are blocked. The bypass list is empty.
+
+Evidence: [ruleset top](evidence/ruleset-settings-top.png), [pull request and merge-method rules](evidence/ruleset-settings-1.png), [required checks](evidence/ruleset-settings-2.png), and [blocked merge](evidence/blocked-merge-pr23.png). The last is pull request #23, which added an unused import: Lint failed, the other four required checks passed, and GitHub disabled the merge button ("Merging is blocked"). It was closed without merging. The ruleset allows merge commits, squash, and rebase; the team merges with merge commits so the metrics report can count them.
+
 ## Deploy only after checks pass
 
-After the CI pull request and Jylen's deployment pull request are both merged, change both
-`autoDeployTrigger` values in `render.yaml` from `commit` to `checksPass` (as described in
-[deployment.md](deployment.md)) and sync the Render Blueprint. A commit to `main` then
-deploys only when its CI run succeeds.
+The live Render frontend and API follow `main` and deploy only after CI checks pass ("After CI Checks Pass"). They were configured directly in Render and are not managed by `render.yaml`; see [deployment.md](deployment.md).

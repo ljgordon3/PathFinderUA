@@ -12,20 +12,24 @@ Regenerate this snapshot before submission with
 - **Coverage trend**: backend line/branch coverage (pytest-cov) and frontend logic coverage
   (Vitest; `src/api.ts`, `src/data.ts`, `src/planning.ts`), one row per recorded point, with
   the change from the previous point. Targets: 80% lines, 75% branches.
-- **Code-quality indicator**: a pass/fail gate over measured rows: zero lint findings under
+- **Code-quality indicator**: a reported pass/fail indicator over measured rows: zero lint findings under
   the CI ruleset, no more than 2 Python functions with McCabe complexity above 10 (the
   Milestone 3 baseline, so debt may not grow), and coverage targets met at the latest
   recorded point. TypeScript strict compilation, tests, and build are enforced by CI instead.
 - **Deployment frequency**: successful deployments per week, from
   `docs/metrics/deployments.csv` (copied from the hosting provider's deployment history).
-  While no deployment is recorded, merges to `main` are reported as the delivery measure.
-  Once `render.yaml` uses `checksPass`, each passing merge is intended to deploy.
+  One CSV row represents one service deployment; frontend and API rows for the same
+  commit form an application deployment round. Existing Render services follow `main`
+  with `checksPass`; the alternative Blueprint is not their configuration source.
 
 ## Results (snapshot)
 
-Generated 2026-11-29 from the Milestone 3 branches before merge. Regenerate on `main` after merging.
+Updated November 30, 2026 (America/Chicago), after merging the Milestone 3 work and
+verifying the public deployment. The generated artifact uses an explicit UTC timestamp.
 
-### Coverage trend
+Generated 2026-12-01 01:35 UTC from commit `dd1eae0`.
+
+## Coverage trend
 
 Targets: 80% lines and 75% branches per scope.
 
@@ -36,7 +40,7 @@ Targets: 80% lines and 75% branches per scope.
 
 2 point(s) recorded. Add one with `python scripts/metrics_report.py record LABEL BACKEND_JSON FRONTEND_JSON`.
 
-### Code-quality indicator
+## Code-quality indicator
 
 | Indicator | Value | Target | Status |
 | --- | --- | --- | --- |
@@ -47,16 +51,27 @@ Targets: 80% lines and 75% branches per scope.
 
 Quality gate (measured rows above): **PASS**.
 
-### Delivery and deployment frequency
+## Delivery and deployment frequency
 
-- Pull requests merged to `origin/main`: **3** between 2026-09-29 and 2026-11-02 (about 0.64 per week over 4.7 weeks).
-- Merges per ISO week: 2026-W40: 1, 2026-W44: 1, 2026-W45: 1.
+- Pull requests merged to `origin/main`: **6** between 2026-09-29 and 2026-11-30 (about 0.69 per week over 8.7 weeks).
+- Merges per ISO week: 2026-W40: 1, 2026-W44: 1, 2026-W45: 1, 2026-W48: 1, 2026-W49: 2.
 - Release tags: milestone-0 2026-09-02, milestone-1 2026-10-30, milestone-2 2026-11-02.
-- Recorded deployments: **0**. No public deployment has been recorded in `docs/metrics/deployments.csv`; until one is, delivery frequency is measured by merges to `main`.
+- Recorded deployments: **6** (6 successful), about 6.00 successful per week since 2026-11-28.
 
-## Reading the results
+## Interpretation and evidence
 
-- Two coverage points exist: Milestone 2 (from `scripts/verify.py`) and Milestone 3, read from the CI job summaries of GitHub Actions run 46330506342 on pull request #8 (commit `5f53f6a`). Earlier milestones did not record coverage, so no earlier trend is claimed. Backend line coverage rose 0.28 points (the new startup tests); the other three figures are unchanged. After the final merge, replace or add a point from `python scripts/verify.py` on the submitted commit using `python scripts/metrics_report.py record`.
-- The quality gate passes on all measured rows, with two known complexity hot spots (`build_roadmap`, `_validate_referential_integrity`) tracked as risk R14.
-- No deployment has been recorded in `docs/metrics/deployments.csv`, so no deployment frequency is reported. Merge cadence is irregular (three pull requests in about five weeks before Milestone 3) and is not a deployment rate.
-- Test, lint, and build outcomes for each pull request are in the GitHub Actions run, which passed all five jobs on pull requests #6, #7, and #8.
+- Coverage uses the same scopes as Milestone 2: backend application code and frontend
+  `api.ts`, `data.ts`, `planning.ts`. React rendering/CSS are not part of unit coverage.
+- The November 29 Milestone 3 coverage point is from CI run 46330506342 at `5f53f6a`;
+  no new coverage measurement is implied by hosted browser testing on November 30.
+- Lint and complexity were measured again during this documentation update using
+  ruff 0.16.9. Complexity is a reporting indicator, not an enforced CI exit-code gate.
+- Provider history supplies six successful service deployments, grouped into three
+  application deployment rounds. Replaced deployments appear as `deactivated` in Render.
+  During the November 24-30 seven-calendar-day window: 6 service deployments / 3 rounds.
+  The generator reports service deployments/week and floors observation duration at one
+  week, so its 6.00/week is a short-window normalization, not a long-term average.
+- [Hosted evidence](evidence/milestone-3-hosted.md) identifies the verified source and scope;
+  [provider snapshot](evidence/render-deployments-2026-11-30.json) preserves deployment IDs,
+  SHA values, timestamps, and public service configuration without credentials.
+- `milestone-3` and `v1.0` do not yet exist; the team must create them after finalization.

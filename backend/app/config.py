@@ -27,3 +27,4 @@ ALLOWED_ORIGINS = [
 # Number of ranked recommendations to return (NFR-05 / US-06).
 RECOMMENDATION_COUNT = int(os.getenv("RECOMMENDATION_COUNT", "5"))
 MIN_RECOMMENDATION_COUNT = int(os.getenv("MIN_RECOMMENDATION_COUNT", "3"))
+import os

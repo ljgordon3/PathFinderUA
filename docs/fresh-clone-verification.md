@@ -65,3 +65,15 @@ in the `Docker build and smoke test` check.
 
 Record each real run's output table here or under `docs/evidence/`, with the machine and
 commit. Results of runs that have not happened are not listed.
+- 2026-11-30 (Windows with Cygwin, Python 3.13.5, Docker 29.9.2), commit `552d147`: all nine steps passed. Full output: [evidence/fresh-clone-run.md](evidence/fresh-clone-run.md).
+
+### Cygwin with Windows Git
+
+If `which git` shows `/cygdrive/c/Program Files/Git/...`, Git is the Windows build and reads `/tmp` as `C:\tmp`, so the script fails at `cd ...: No such file or directory`. Give the script a temporary folder both tools read the same way before running it:
+
+```sh
+mkdir -p C:/Users/<you>/fc-tmp
+export TMPDIR="C:/Users/<you>/fc-tmp"
+export PY="/cygdrive/c/Users/<you>/AppData/Local/Programs/Python/Python313/python.exe"
+EVIDENCE_OUT=docs/evidence/fresh-clone-run.md bash scripts/fresh_clone_check.sh
+```

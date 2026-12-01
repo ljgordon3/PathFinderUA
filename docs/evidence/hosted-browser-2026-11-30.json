@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-30",
+  "source_commit": "dd1eae050de036c95da6666853609860f864f81f",
+  "base_url": "https://pathfinderua.onrender.com",
+  "command": "PATHFINDER_BASE_URL=https://pathfinderua.onrender.com npx playwright test",
+  "stats": {
+    "startTime": "2026-11-30T17:42:39.375Z",
+    "duration": 36012.445,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "setup, compare, save a roadmap, persist, export, and delete a profile",
+      "outcome": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 9857
+        }
+      ]
+    },
+    {
+      "title": "high-priority future courses stay in their tier as readiness changes",
+      "outcome": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 6325
+        }
+      ]
+    },
+    {
+      "title": "mobile navigation, search, and dialogs work without overflow",
+      "outcome": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 3251
+        }
+      ]
+    },
+    {
+      "title": "old fictional course selections are not reused",
+      "outcome": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1858
+        }
+      ]
+    },
+    {
+      "title": "saving preferences refreshes recommendations and persists the new profile",
+      "outcome": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 5429
+        }
+      ]
+    },
+    {
+      "title": "Explore courses switches between personalized suggestions and the complete catalog",
+      "outcome": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 5305
+        }
+      ]
+    }
+  ]
+}

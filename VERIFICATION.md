@@ -6,12 +6,14 @@ Use the commit or tag under review. Teammate approval and independent-machine ve
 
 | Item | Value |
 | --- | --- |
-| Frontend URL | **Pending**: record after the first successful deployment |
-| API URL | **Pending** (health check: `<API URL>/health`) |
-| Deployed commit | **Pending** |
-| Verified by / date | **Pending** |
+| Frontend URL | https://pathfinderua.onrender.com |
+| API URL | https://pathfinderua-api.onrender.com (health: `/health`) |
+| Deployed commit | `dd1eae050de036c95da6666853609860f864f81f` |
+| Verification | November 30, 2026; Codex-assisted HTTP/CORS/catalog checks and all 6 hosted browser scenarios passed |
+| Deploy completed (UTC) | Frontend 17:42:06; API 17:42:48 on November 30 |
+| Final release | `milestone-3` and `v1.0` pending; record exact release SHA after creation |
 
-Do not treat any URL as live until it is filled in here and in the README. See [deployment](docs/deployment.md) for hosting steps. The free API tier may need up to a minute to wake: open `<API URL>/health` first and wait for `{"status":"ok"}`.
+See [hosted evidence](docs/evidence/milestone-3-hosted.md) and [deployment](docs/deployment.md) for verified results and actual configuration. The free API may need time to wake: open its health URL first and wait for `{"status":"ok"}`.
 
 ## A. Verify the public site
 
@@ -75,14 +77,16 @@ Continuous integration runs the same checks on every pull request and on `main`;
 
 ## E. Live working demonstration
 
-Recorded walkthrough: https://drive.google.com/file/d/1qFKDaulPsH8DVgPciqOcNboeZi2AhEyM/view?usp=drive_link
+Milestone 3 human live demonstration: **Pending; automated browser tests do not establish presentation completion.**
+
+Historical Milestone 2 recording: https://drive.google.com/file/d/1qFKDaulPsH8DVgPciqOcNboeZi2AhEyM/view?usp=drive_link
 
 1. The app opens on **Explore courses**. The sidebar contains only **Explore courses**, **Career paths**, and **My roadmap**. The inline form appears immediately for new users. Choose Robotics, continue to completed courses, and select **Show my recommendations**. Returning users can use **Edit my preferences**.
 2. Inspect Strongly recommended, Worth considering, and Broaden your skills. CS 460 is Strongly recommended for Robotics, with missing CS 338, CS 301, and ECE 383 prerequisites shown independently of its tier.
 3. Save CS 460 despite unmet prerequisites. Open **My roadmap**, export the saved interest, reload, and verify persistence.
 4. Mark CS 338, CS 301, and ECE 383 completed. CS 460 stays Strongly recommended and now matches the modeled prerequisites. Mark CS 460 completed: it leaves saved interests and all recommendation tiers; its completed status remains visible in All courses.
 5. Compare courses, change career interests, and delete the profile. Inspect category labels and source limitations.
-6. Show requests to `/api/courses`, `/api/careers`, `/api/eligibility`, `/api/roadmap`, and `/api/courses/compare`.
+6. Show requests to `/courses`, `/careers`, `/eligibility`, `/roadmap`, and `/courses/compare` on the hosted API. Development and Docker proxy those endpoints through `/api/`.
 
 Required course and simplified-card check: with any career selected, confirm that uncompleted required courses, including CS 403, CS 470, and CS 495, are in Strongly recommended even when their prerequisites are missing. Cards show career skills and an Eligibility line. Mark CS 201 complete: CS 338 should say to take CS 200, with CS 201 already completed. Mark CS 200 complete too: CS 338 should name CS 201 and CS 200 as the courses that unlocked it. The removed explanation headings do not appear on cards.
 
@@ -92,4 +96,4 @@ The 57-course set is a curated subset, not a degree audit. Math/general educatio
 
 ## Independent verification record
 
-Second computer / verifier: **Pending**. Record the machine/OS, commit SHA, date, test results, demo result, and any issues in `docs/review-evidence.md` after the teammate performs the run. Do not mark that record complete based on this workspace's tests. Results of `scripts/fresh_clone_check.sh` and the first CI run belong there too.
+The user confirmed on November 30 that the documented local setup works. No independent-machine details were supplied. Second computer / verifier: **Pending**. Record the machine/OS, commit SHA, date, results, and issues in `docs/review-evidence.md` after a teammate performs the run. Do not infer that record from workspace tests or the local-setup confirmation.

@@ -5,7 +5,11 @@ reverse proxy, and Render deployment configuration with AI assistance. Added
 deployment/reproduction instructions and an AI-assisted FastAPI lifespan refactor
 with startup regression tests.
 
-This draft must be reviewed and updated before submission. Public deployment,
-production verification, and final release completion must only be added once
-they occur. Logan's CI, merge protection, metrics, risk register, maintenance
-plan, and release-verification contributions are separate work.
+Also configured the existing Render frontend and native Python API to follow `main`
+and deploy after CI passes. Verified November 30 source `dd1eae0`: HTTP/CORS/catalog
+checks and six hosted browser scenarios passed, assisted by Codex. Recorded provider
+deployment history and updated AI/deployment documentation.
+
+Jylen must confirm this statement. Final release creation, independent-machine
+verification, and the human live demonstration are not claimed. Logan's CI, metrics,
+risk, maintenance, and verification documentation contributions are separate work.

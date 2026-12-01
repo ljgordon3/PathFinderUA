@@ -12,10 +12,26 @@ from the repository root. Open **http://localhost:8080**. Check the API through
 Both services are containerized; no host Node/Python installation, database,
 demo accounts, or API keys are required for this setup.
 
-See [deployment instructions](docs/deployment.md) for configuration, public hosting,
-automatic deployments, verification, and rollback. Public deployment is pending;
-do not treat a proposed hostname as a verified live URL. The final release tags
-will be created after team verification.
+## Public application and verified source
+
+- Application: https://pathfinderua.onrender.com
+- API health: https://pathfinderua-api.onrender.com/health
+- Verified deployed source: `dd1eae050de036c95da6666853609860f864f81f` (November 30, 2026).
+- Both existing Render services follow `main` and deploy after CI checks pass.
+- All six hosted browser scenarios passed; see [hosted evidence](docs/evidence/milestone-3-hosted.md).
+- Final `milestone-3` and `v1.0` tags/release remain pending team finalization.
+  The verified source above is not a claim that the final release already exists.
+
+The free API may need time to wake after inactivity. Open its health URL before a demo.
+See [deployment instructions](docs/deployment.md) for configuration and recovery.
+After cloning, reproduce the exact verified source with:
+
+```sh
+git checkout dd1eae050de036c95da6666853609860f864f81f
+```
+
+Local setup remains available without hosting. No database migrations, seed command,
+demonstration account, or application API key is required.
 
 ### Development setup
 

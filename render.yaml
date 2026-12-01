@@ -1,3 +1,5 @@
+# Alternative Docker API/static-site Blueprint; not the configuration source for
+# the existing native-Python API and static frontend. See docs/deployment.md.
 services:
   - type: web
     name: pathfinder-ua-api
@@ -6,7 +8,7 @@ services:
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
     healthCheckPath: /health
-    autoDeployTrigger: commit
+    autoDeployTrigger: checksPass
     envVars:
       - key: PORT
         value: "8000"
@@ -17,7 +19,7 @@ services:
     runtime: static
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
-    autoDeployTrigger: commit
+    autoDeployTrigger: checksPass
     envVars:
       - key: NODE_VERSION
         value: "22.16.0"

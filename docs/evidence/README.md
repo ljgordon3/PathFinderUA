@@ -23,3 +23,15 @@ npm.cmd audit --json
 ```
 
 Update pip/setuptools in a fresh virtualenv before comparing a whole-environment scan. Audit tools are not application features and are not automatically run by verify.py. No secret-bearing request or credential output belongs in these artifacts. Archives intentionally preserve generated reports for the course submission; normal generated folders remain ignored.
+
+## Milestone 3 hosted and delivery evidence
+
+- [Hosted verification](milestone-3-hosted.md): source, URLs, timestamps, and verification scope.
+- [Sanitized browser results](hosted-browser-2026-11-30.json): six passing hosted scenarios.
+- [Render snapshot](render-deployments-2026-11-30.json): public configuration and deployment history; no credentials.
+- [Generated metrics](metrics-generated.md): coverage, quality, and delivery/deployment counts.
+- [Deployment CSV](../metrics/deployments.csv): one row per successful service deployment, including replaced deployments.
+
+Historical local artifacts retain their original dates and measured scopes.
+
+- [Logan's separate public and Docker verification](public-deployment-check.md): attributed PR #20 evidence, distinct from the sanitized Codex-assisted run.

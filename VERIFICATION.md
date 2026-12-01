@@ -89,7 +89,12 @@ Continuous integration runs the same checks on every pull request and on `main`;
 
 ## E. Live working demonstration
 
-Milestone 3 human live demonstration: **Pending; automated browser tests do not establish presentation completion.**
+Milestone 3 public-application demonstration video (provided by Jylen):
+https://drive.google.com/file/d/1XyaOfjYaZMcHUmlADLvyT_MEUQf74QBN/view
+
+This is the final demo recording supplied by the team. The link was not independently
+playback-verified by the documentation update. Confirm TA viewing permission and any
+separate instructor-scheduled live presentation requirement.
 
 Historical Milestone 2 recording: https://drive.google.com/file/d/1qFKDaulPsH8DVgPciqOcNboeZi2AhEyM/view?usp=drive_link
 

@@ -39,7 +39,7 @@ PATHFINDER_BASE_URL=http://127.0.0.1:8080 npm run test:e2e
 PATHFINDER_BASE_URL=https://<public-frontend-url> npm run test:e2e
 ```
 
-With `PATHFINDER_BASE_URL` set, Playwright starts no local servers. CI runs the first form
+With `PATHFINDER_BASE_URL` set, Playwright starts no local servers. The scenarios treat the API proxy prefix as optional: local and Docker runs call `/api/courses`, while a hosted frontend that uses `VITE_API_BASE_URL` calls `/courses` on the API origin, and both are accepted. CI runs the first form
 in the `Docker build and smoke test` check.
 
 ## Reproducibility problems found and fixed

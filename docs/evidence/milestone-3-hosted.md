@@ -37,6 +37,13 @@ Remove-Item Env:PATHFINDER_BASE_URL
 The user confirmed the documented local setup works. No additional independent-machine
 details were supplied. Automated hosted testing is not a human live demonstration.
 
+## Team-provided demonstration recording
+
+Jylen supplied the [final public-application demo video](https://drive.google.com/file/d/1XyaOfjYaZMcHUmlADLvyT_MEUQf74QBN/view).
+This is separate from automated test evidence and the historical Milestone 2 recording.
+Playback, viewer permissions, and any separate live-presentation completion were not
+independently verified by this documentation update.
+
 ## Final release status
 
 As checked November 30, `milestone-3` and `v1.0` do not exist. After team finalization,

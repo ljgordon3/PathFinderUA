@@ -15,6 +15,7 @@ demo accounts, or API keys are required for this setup.
 ## Public application and verified source
 
 - Application: https://pathfinderua.onrender.com
+- Final public-application demo video: [Milestone 3 recording](https://drive.google.com/file/d/1XyaOfjYaZMcHUmlADLvyT_MEUQf74QBN/view)
 - API health: https://pathfinderua-api.onrender.com/health
 - Verified deployed source: `dd1eae050de036c95da6666853609860f864f81f` (November 30, 2026).
 - Both existing Render services follow `main` and deploy after CI checks pass.

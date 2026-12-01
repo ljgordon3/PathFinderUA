@@ -85,7 +85,7 @@ Open <http://localhost:8080> and check <http://localhost:8080/api/health>. Stop 
 | Fresh clone, end to end | `bash scripts/fresh_clone_check.sh` (see [fresh-clone verification](docs/fresh-clone-verification.md)) |
 | Security demonstration | `backend/.venv/Scripts/python.exe -m pytest -q backend/tests/test_security.py`; see [security evidence](docs/security-evidence.md) |
 
-Continuous integration runs the same checks on every pull request and on `main`; required checks and branch-protection settings are in [CI and branch protection](docs/ci-and-branch-protection.md). Quality and delivery metrics are in the [metrics report](docs/metrics-report.md); risks and support in the [risk register](docs/risk-register.md) and [maintenance plan](docs/maintenance-and-support-plan.md). The security demonstration shows excessive course lists rejected with 422, ordinary requests accepted, and CORS preflights allowed or rejected by origin; the initial failing baseline is preserved separately.
+Continuous integration runs the same checks on every pull request and on `main`; required checks and branch-protection settings are in [CI and branch protection](docs/ci-and-branch-protection.md). The `main` ruleset is active (verified 2026-11-30, with a blocked failing pull request as evidence). Quality and delivery metrics are in the [metrics report](docs/metrics-report.md); risks and support in the [risk register](docs/risk-register.md) and [maintenance plan](docs/maintenance-and-support-plan.md). The security demonstration shows excessive course lists rejected with 422, ordinary requests accepted, and CORS preflights allowed or rejected by origin; the initial failing baseline is preserved separately.
 
 ## E. Live working demonstration
 

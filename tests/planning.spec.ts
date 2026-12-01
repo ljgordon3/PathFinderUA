@@ -1,4 +1,12 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Request } from "@playwright/test";
+
+// Local and Docker runs reach the API through a proxy at /api/..., while a
+// hosted frontend calls the API origin directly (/courses, /roadmap, ...).
+// Compare endpoints without the proxy prefix so one suite covers both.
+const endpointPath = (url: string) =>
+  new URL(url).pathname.replace(/^\/api(?=\/)/, "");
+const isApiRequest = (request: Request) =>
+  ["fetch", "xhr"].includes(request.resourceType());
 
 test("setup, compare, save a roadmap, persist, export, and delete a profile", async ({
   page,
@@ -6,8 +14,7 @@ test("setup, compare, save a roadmap, persist, export, and delete a profile", as
   const errors: string[] = [];
   const apiCalls = new Set<string>();
   page.on("request", (request) => {
-    if (request.url().includes("/api/"))
-      apiCalls.add(new URL(request.url()).pathname);
+    if (isApiRequest(request)) apiCalls.add(endpointPath(request.url()));
   });
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
@@ -121,11 +128,11 @@ test("setup, compare, save a roadmap, persist, export, and delete a profile", as
   ).toBeNull();
   expect(errors).toEqual([]);
   for (const path of [
-    "/api/courses",
-    "/api/careers",
-    "/api/eligibility",
-    "/api/roadmap",
-    "/api/courses/compare",
+    "/courses",
+    "/careers",
+    "/eligibility",
+    "/roadmap",
+    "/courses/compare",
   ])
     expect(apiCalls.has(path), `Expected browser request to ${path}`).toBe(
       true,
@@ -323,7 +330,7 @@ test("saving preferences refreshes recommendations and persists the new profile"
   await page.getByRole("checkbox", { name: /CS 415/ }).check();
   const responsePromise = page.waitForResponse(
     (response) =>
-      response.url().endsWith("/api/roadmap") &&
+      endpointPath(response.url()) === "/roadmap" &&
       response.request().method() === "POST",
   );
   await page.getByRole("button", { name: "Show my recommendations" }).click();

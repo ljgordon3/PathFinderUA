@@ -13,8 +13,9 @@ conservatively. Related: [risk register](risk-register.md), [deployment](deploym
 | Containers, hosting, deployment and rollback | Jylen Tate |
 | Course data accuracy and releases | Both (one authors, the other reviews) |
 
-Every change reaches `main` through a pull request that passes the required checks and has
-the other maintainer's approval. Support requests go to GitHub Issues on
+The intended policy is a passing pull request and the other maintainer's approval
+before merging. As checked November 30, the configured repository ruleset is disabled;
+this policy is not yet technically enforced. Support requests go to GitHub Issues on
 `ljgordon3/PathFinderUA`.
 
 ## Routine maintenance

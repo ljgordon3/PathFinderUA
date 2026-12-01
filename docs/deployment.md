@@ -2,9 +2,17 @@
 
 ## Current status
 
-Hosting configuration is prepared in `render.yaml`. Public URLs and hosted
-deployment verification are pending. Do not claim a live deployment until the
-checks below pass. The final `milestone-3` and `v1.0` tags remain team release work.
+The existing services in the **PathFinderUA** Render workspace are live:
+
+| Service | Public URL | Runtime |
+| --- | --- | --- |
+| `pathfinderua` | https://pathfinderua.onrender.com | Static frontend |
+| `pathfinderua-api` | https://pathfinderua-api.onrender.com | Native Python API |
+
+Both follow `main` and use `autoDeployTrigger=checksPass`. Verified source:
+`dd1eae050de036c95da6666853609860f864f81f`. Both deployed November 30;
+all six hosted browser scenarios passed. See [hosted evidence](evidence/milestone-3-hosted.md).
+Final `milestone-3` and `v1.0` tags remain team release work.
 
 ## Local production setup
 
@@ -57,32 +65,24 @@ TLS certificate verification. Normal networks need no build secret.
 
 ## Render deployment
 
-The Blueprint defines a Docker API web service and a static frontend built from
-the same repository. Docker Compose remains the reproducible two-container local
-setup. Hosting uses the static build rather than the local Nginx container.
+The existing services were configured directly and are not Blueprint-managed.
+The repository's `render.yaml` is an alternative Docker API/static-site template;
+applying it is not how the existing native Python API is managed and could create
+additional services. Local Docker Compose remains the two-container reproduction path.
 
-1. Merge these files into the repository branch to be deployed and push it.
-2. In the intended Render workspace, create a Blueprint from
-   `https://github.com/ljgordon3/PathFinderUA`, using `render.yaml`. Select the
-   intended branch explicitly. Review the resource names to avoid modifying an
-   unrelated existing service.
-3. Set `ALLOWED_ORIGINS` on the API to the frontend's exact public origin
-   (for example `https://your-frontend.onrender.com`, without a trailing slash).
-   Set the frontend's `VITE_API_BASE_URL` to the API's actual HTTPS public URL,
-   without `/api` or a trailing slash. Use assigned URLs, not assumed names.
-   If initial setup requires provisional values, replace them with assigned URLs
-   and redeploy both services before verification.
-4. Apply the Blueprint and monitor both builds. The API binds to port 8000,
-   configured in the Blueprint. Its `/health` endpoint is the readiness check.
-5. Verify API health, then run the complete user workflow through the frontend
-   public URL. Check browser network requests for CORS or mixed-content errors.
-6. Record both actual URLs, deployed commit SHA, successful deployment timestamps,
-   and verification results in the final report and README.
+1. Keep both existing services linked to `main`, with **After CI Checks Pass** enabled.
+2. Frontend build: `npm ci --include=dev && npm run build`; publish directory: `dist`.
+3. API build: `pip install -r backend/requirements.txt`; start:
+   `python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port "$PORT"`;
+   HTTP readiness check: `/health`.
+4. Frontend `VITE_API_BASE_URL=https://pathfinderua-api.onrender.com`;
+   API `ALLOWED_ORIGINS=https://pathfinderua.onrender.com`. Vite embeds its value
+   during the build, so changing it requires rebuilding the frontend.
+5. Confirm CI passes for the intended source, monitor both deployments to `live`,
+   check readiness, and run the hosted browser scenarios. Record timestamps and SHA.
 
-The API uses a free compute plan and the frontend is static hosting. Confirm
-availability and any displayed charges before applying. Free API cold starts can
-delay the first request; allow startup to finish before demonstrating. No custom
-domain or persistent disk is required.
+The API uses free compute. No custom domain, persistent disk, database, application
+API key, or student account is required. Free API cold starts may delay the first request.
 
 ## Configuration
 
@@ -101,11 +101,11 @@ values in the service environment settings and redeploy.
 
 ## Automatic deployment and rollback
 
-Both services use Render's Git-triggered CD: a commit to the linked branch
-triggers a build and deployment. This prepares CD without implementing Logan's
-GitHub Actions checks. Once his CI is merged, change both `autoDeployTrigger`
-values from `commit` to `checksPass`, sync the Blueprint, and verify a passing
-commit deploys. Keep required PR checks and branch protection as his work.
+Both services follow `main` and use Render's **After CI Checks Pass** trigger.
+Future passing commits can deploy at the existing URLs. The November 30 source was
+explicitly triggered after confirming CI passed; this does not by itself demonstrate
+a later automatic trigger. Merge protection is separate: the configured GitHub ruleset
+was disabled when checked November 30.
 
 For a failed release, use Render's deployment history to redeploy the last known
 working version, or revert the bad change in Git and deploy the revert. Restore

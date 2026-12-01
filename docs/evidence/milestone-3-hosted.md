@@ -42,3 +42,10 @@ details were supplied. Automated hosted testing is not a human live demonstratio
 As checked November 30, `milestone-3` and `v1.0` do not exist. After team finalization,
 create both tags and publish the v1.0 release, verify that source locally and on Render,
 then record its exact SHA and release URLs. No final release or human demo is claimed.
+
+## Separate teammate evidence
+
+[Logan's public deployment check](public-deployment-check.md), incorporated from PR #20,
+reports a separate 6/6 browser run in 20.5 seconds, a Claude-assisted public walkthrough,
+and a local Docker walkthrough. Keep these results separately attributed; this record's
+sanitized raw results describe only the Codex-assisted 36.0-second run above.

@@ -15,6 +15,18 @@ Use the commit or tag under review. Teammate approval and independent-machine ve
 
 See [hosted evidence](docs/evidence/milestone-3-hosted.md) and [deployment](docs/deployment.md) for verified results and actual configuration. The free API may need time to wake: open its health URL first and wait for `{"status":"ok"}`.
 
+## Separate teammate verification
+
+Logan Gordon's [public deployment record](docs/evidence/public-deployment-check.md),
+incorporated from PR #20, reports a Claude-assisted public browser walkthrough and a
+separate **6/6 Playwright run in 20.5 seconds** from Windows/Cygwin at the deployed commit.
+Robotics with CS 338, CS 301, and ECE 383 completed produced all recommendation tiers
+and CS 460 Strongly recommended, with successful API requests and no observed CORS error.
+He also reports that the local Docker section E walkthrough, including required-course
+checks, passed November 30. These are his attributed observations, separate from the
+Codex-assisted 36.0-second hosted run; raw output for his run was not included in PR #20.
+Neither browser run constitutes completion of the required human live presentation.
+
 ## A. Verify the public site
 
 1. Open the frontend URL and complete the walkthrough in section E (setup, recommendations, save, compare, export, reload).

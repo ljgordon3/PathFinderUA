@@ -33,3 +33,5 @@ Update pip/setuptools in a fresh virtualenv before comparing a whole-environment
 - [Deployment CSV](../metrics/deployments.csv): one row per successful service deployment, including replaced deployments.
 
 Historical local artifacts retain their original dates and measured scopes.
+
+- [Logan's separate public and Docker verification](public-deployment-check.md): attributed PR #20 evidence, distinct from the sanitized Codex-assisted run.

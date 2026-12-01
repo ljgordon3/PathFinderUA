@@ -13,10 +13,10 @@ conservatively. Related: [risk register](risk-register.md), [deployment](deploym
 | Containers, hosting, deployment and rollback | Jylen Tate |
 | Course data accuracy and releases | Both (one authors, the other reviews) |
 
-The intended policy is a passing pull request and the other maintainer's approval
-before merging. As checked November 30, the configured repository ruleset is disabled;
-this policy is not yet technically enforced. Support requests go to GitHub Issues on
-`ljgordon3/PathFinderUA`.
+Every change reaches `main` through a pull request that passes the required checks and has
+the other maintainer's approval. Since November 30 the repository ruleset "Branch Protection
+Protocol" enforces this (see [CI and branch protection](ci-and-branch-protection.md)). Support
+requests go to GitHub Issues on `ljgordon3/PathFinderUA`.
 
 ## Routine maintenance
 
@@ -38,6 +38,13 @@ this policy is not yet technically enforced. Support requests go to GitHub Issue
   open a pull request that bumps the pin, run `python scripts/verify.py`, and deploy.
 - Major-version upgrades (React, Vite, FastAPI, Python, Node) get their own pull request
   and a full manual walkthrough from [VERIFICATION.md](../VERIFICATION.md).
+- Deferred on 2026-11-30: the open Dependabot pull requests for Node 26 (#10), React (#13),
+  FastAPI (#14), httpx (#15), `@vitejs/plugin-react` 6 (#16), coverage (#17), and Vitest 5 (#18).
+  The submitted build was verified end to end that day (CI, fresh clone, hosted browser run),
+  and changing runtime or test dependencies afterward would invalidate that evidence; Node 26,
+  plugin-react 6, and Vitest 5 are also major-version jumps. Review them after submission, one
+  at a time, with CI and the manual walkthrough. The three GitHub Actions updates (#9, #11,
+  #12) were merged after CI passed.
 - No secrets exist in the project. If one is ever introduced, store it in the hosting
   provider's environment settings, never in git.
 

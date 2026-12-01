@@ -12,7 +12,9 @@
 - Added the metrics report, risk register, maintenance and support plan, Dependabot configuration, and a Milestone 3 final verification guide.
 - Published and verified the existing Render frontend and native Python API, tracking `main` after CI checks pass. All six hosted browser scenarios passed November 30.
 - Recorded deployment history, source/timestamps, hosted evidence, and AI decisions; corrected stale deployment documentation.
-- Enabling merge protection, human live demonstration, and final release tags remain pending.
+- Activated the `main` branch ruleset (pull request, one approval, five required checks) and recorded a failing pull request (#23) that GitHub blocked from merging.
+- Merged the three GitHub Actions dependency updates and deferred the remaining Dependabot updates until after submission.
+- Human live demonstration and final release tags remain pending.
 
 ## Milestone 2 — unreleased
 
